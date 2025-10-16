@@ -1,0 +1,15 @@
+export default function Loading() {
+
+  return (
+    <div style={{
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      height: '100%',
+      fontSize: '1.2rem',
+      color: '#555'
+    }}>
+      <p>Memuat dasbor...</p>
+    </div>
+  );
+}

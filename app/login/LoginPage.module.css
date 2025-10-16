@@ -1,0 +1,96 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #f3f4f6; 
+  font-family: "Inter", "Segoe UI", Tahoma, sans-serif;
+}
+
+.loginBox {
+  background: #ffffff;
+  padding: 2.5rem 3rem;
+  border-radius: 20px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  transition: transform 0.2s ease-in-out;
+}
+
+.loginBox:hover {
+  transform: translateY(-4px);
+}
+
+.loginBox h2 {
+  margin-bottom: 2rem;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #1e40af; /* biru utama */
+}
+
+.inputGroup {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.inputGroup label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: #374151; /* abu gelap */
+}
+
+.inputGroup input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s;
+  background-color: #f9fafb;
+}
+
+.inputGroup input:focus {
+  border-color: #1e40af;
+  box-shadow: 0 0 6px rgba(30, 64, 175, 0.3);
+  background-color: #fff;
+}
+
+.button {
+  width: 100%;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 12px;
+  background: #1e40af;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.button:hover {
+  background: #1e3a8a;
+  transform: scale(1.02);
+}
+
+.extraLinks {
+  margin-top: 1.2rem;
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.extraLinks a {
+  color: #1e40af;
+  font-weight: 500;
+  text-decoration: none;
+  margin-left: 4px;
+  transition: 0.2s;
+}
+
+.extraLinks a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,47 @@
+.toolbarContainer {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.searchWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-grow: 1; 
+  max-width: 350px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 12px;
+  color: #aaa;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.6rem 0.8rem 0.6rem 2.5rem; 
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.uploadButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #00798C;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.uploadButton:hover {
+  background-color: #005E6A;
+}

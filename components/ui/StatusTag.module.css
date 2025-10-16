@@ -1,0 +1,26 @@
+.positive, .negative, .neutral {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 0.8rem;
+  width: 80px;
+  justify-content: center;
+}
+
+.positive {
+  background-color: #e6ffed;
+  color: #008744;
+}
+
+.negative {
+  background-color: #ffebee;
+  color: #d62d20;
+}
+
+.neutral {
+  background-color: #f5f5f5;
+  color: #555;
+}

@@ -1,0 +1,154 @@
+/* File: ProfilePage.module.css */
+
+/* Animasi untuk kartu saat pertama kali muncul */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    perspective: 1000px; /* Diperlukan untuk efek 3D pada hover */
+}
+
+.card {
+    /* --- Efek Glassmorphism --- */
+    background-color: rgba(255, 255, 255, 0.15); /* Transparansi adalah kuncinya */
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%); /* Dukungan untuk Safari */
+    
+    border-radius: 24px; /* Radius lebih besar untuk kesan lembut */
+    padding: 2.5rem 3rem;
+    position: relative;
+    z-index: 1;
+    overflow: hidden; /* Penting untuk efek border */
+    
+    /* Animasi saat muncul */
+    animation: fadeIn 0.8s ease-out forwards;
+    
+    /* Efek 3D saat hover */
+    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1), 
+                box-shadow 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.card:hover {
+    transform: rotateX(2deg) rotateY(-2deg) scale(1.02);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Efek Border Gradien Interaktif --- */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1.5px; /* Ketebalan border */
+    
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.1));
+    -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    
+    opacity: 1;
+    transition: opacity 0.4s ease;
+}
+
+.card:hover::before {
+    opacity: 0; /* Sembunyikan border statis saat border gradien aktif */
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        from 180deg at 50% 50%,
+        #e73c7e, #ee7752, #23a6d5, #23d5ab, #e73c7e
+    );
+    z-index: -2;
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+    animation: rotateGradient 4s linear infinite;
+}
+
+.card:hover::after {
+    opacity: 1;
+}
+
+@keyframes rotateGradient {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* --- Styling Konten di Dalam Kartu --- */
+.title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #ffffff; /* Ubah warna teks menjadi putih agar kontras */
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    margin-bottom: 2.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.infoGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+}
+
+.infoItem {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7); /* Warna label lebih lembut */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.value {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #ffffff; /* Warna value utama */
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Media Query untuk Mobile */
+@media (max-width: 600px) {
+    .infoGrid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .card {
+        padding: 2rem;
+        border-radius: 20px;
+    }
+
+    .title {
+        font-size: 1.8rem;
+    }
+}

@@ -1,0 +1,145 @@
+.header {
+  height: 120px;
+  color: white;
+  background-color: #2a85a3; 
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+  position: relative;
+  border-bottom: 2px solid rgba(0,0,0,0.25);
+}
+
+.leftSection, .rightSection {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.leftSection {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.dateSection {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  opacity: 0.9;
+}
+
+.icon {
+  opacity: 0.8;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin: 0;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: rgba(255, 255, 255, 0.12);
+  padding: 0.6rem 0.8rem;
+  border-radius: 16px;
+  backdrop-filter: blur(2px);
+}
+
+.actionButton {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  display: flex;
+  position: relative;
+  transition: background-color 0.2s;
+}
+
+.actionButton:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.notificationDot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  background-color: #ff4d4f;
+  border-radius: 50%;
+  border: 1px solid #ffffff;
+}
+
+.notifications {
+  position: absolute;
+  right: 110px;
+  top: 70px;
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+  width: 280px;
+  padding: 12px;
+  z-index: 20;
+}
+
+.notifHeader {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.notifItem {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #f3f4f6;
+  background: #f9fafb;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.clickableProfile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+}
+
+.adminProfile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.adminAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.adminInfo {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+}
+
+.adminName {
+  font-weight: 600;
+}
+
+.adminRole {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}

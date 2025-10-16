@@ -1,0 +1,169 @@
+.sidebar {
+  width: 280px;
+  background-color: #ffffff;
+  border-right: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  flex-grow: inherit  ;
+  transition: width 0.3s ease-in-out;
+  padding: 1rem;
+  box-sizing: border-box;
+  height: 100vh;
+}
+
+.sidebar.collapsed {
+  width: 100px;
+  align-items: center;
+}
+
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1rem 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.logo {
+  transition: opacity 0.2s linear, width 0.3s ease-in-out;
+  width: 180px;
+  opacity: 1;
+}
+
+.sidebar.collapsed .logo {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+}
+
+.toggleButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9aa1b4;
+  padding: 0.5rem;
+  transition: color 0.2s;
+}
+
+.toggleButton:hover {
+  color: #333;
+}
+
+.nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  color: #5b657e;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  white-space: nowrap;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+  width: 100%;
+  cursor: pointer;
+}
+
+.sidebar.collapsed .navLink {
+  justify-content: center;
+}
+
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.navText {
+  transition: opacity 0.2s linear, width 0.3s ease-in-out;
+  opacity: 1;
+  width: auto;
+}
+
+.sidebar.collapsed .navText {
+  opacity: 0;
+  width: 0;
+}
+
+
+.navLink.active {
+  background-color: #2689B0;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 121, 140, 0.3);
+}
+
+.navLink:not(.active):hover {
+  background-color: #f0f4f8;
+  color: #333;
+}
+
+.arrow {
+  color: #9aa1b4;
+  transition: all 0.2s ease-in-out;
+}
+
+.arrowOpen {
+  transform: rotate(180deg);
+}
+
+.navLink.active .arrow {
+  color: white;
+}
+
+.sidebar.collapsed .arrow {
+  display: none;
+}
+
+
+.submenu {
+  list-style: none;
+  padding-left: 1.5rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.submenu li a {
+  text-decoration: none;
+  color: #5b657e;
+  font-size: 0.9rem;
+  display: block;
+  padding: 0.5rem 1rem 0.5rem 2.5rem;
+  border-radius: 8px;
+  transition: all 0.2s ease-in-out;
+}
+
+.submenu li a:hover {
+  background-color: #f0f4f8;
+  color: #333;
+}
+
+.submenu li a.subActive {
+  color: #2689B0;
+  font-weight: 600;
+}
