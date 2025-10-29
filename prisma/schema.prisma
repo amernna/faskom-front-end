@@ -1,0 +1,36 @@
+// File: prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         Int      @id @default(autoincrement())
+  phone      String   @unique
+  role       Role     @default(APPROVED)
+  created_at DateTime @default(now())
+
+  @@map("users")
+}
+
+enum Role {
+  ADMIN
+  APPROVED
+}
+
+model investorData {
+  id         Int      @id @default(autoincrement())
+  tanggal    DateTime
+  nama       String
+  norek      String?
+  sid        String?
+  jumlah     Float
+  created_by String?
+  created_at DateTime @default(now())
+}
+
