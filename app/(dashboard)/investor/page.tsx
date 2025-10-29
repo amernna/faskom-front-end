@@ -12,20 +12,17 @@ export default function InvestorDataPage() {
   const [inputValue, setInputValue] = useState('');
   const [deleteDate, setDeleteDate] = useState('');
 
-  // Trigger search on Enter
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Enter') {
       setSearchTerm(inputValue);
     }
   };
 
-  // Upload modal success handler
   const handleUploadSuccess = () => {
     setIsModalOpen(false);
-    setSearchTerm(inputValue); // refetch tabel setelah upload
+    setSearchTerm(inputValue); 
   };
 
-  // Hapus investor per ID
   const handleDelete = async (id: number) => {
     if (!confirm("Apakah Anda yakin ingin menghapus data ini?")) return;
 
@@ -35,13 +32,12 @@ export default function InvestorDataPage() {
       });
       if (!res.ok) throw new Error('Gagal menghapus data');
       alert('Data berhasil dihapus');
-      setSearchTerm(prev => prev); // trigger fetch ulang tabel
+      setSearchTerm(prev => prev);
     } catch (err: any) {
       alert(err.message);
     }
   };
 
-  // Hapus investor per tanggal
   const handleDeleteByDate = async () => {
     if (!deleteDate) {
       alert("Pilih tanggal terlebih dahulu!");
@@ -67,13 +63,10 @@ export default function InvestorDataPage() {
 
   return (
     <div className={styles.pageContainer}>
-      {/* Card wrapper */}
       <section className={styles.card}>
-        {/* Header + Search + Upload + Delete by Date */}
         <div className={styles.tableHeader}>
           <h2 className={styles.cardTitle}>Investor Data</h2>
           <div className={styles.tableActions}>
-            {/* Search */}
             <div className={styles.searchInputContainer}>
               <Search size={18} className={styles.searchIcon} />
               <input
@@ -86,16 +79,7 @@ export default function InvestorDataPage() {
               />
             </div>
 
-            {/* Upload */}
-            <button
-              onClick={() => setIsModalOpen(true)}
-              className={styles.uploadButton}
-            >
-              <Upload size={16} />
-              <span>Upload Data</span>
-            </button>
 
-            {/* Delete by Date */}
             <div className={styles.deleteByDateContainer}>
               <input
                 type="date"
@@ -111,16 +95,22 @@ export default function InvestorDataPage() {
                 <span>Hapus Per Tanggal</span>
               </button>
             </div>
+
+            <button
+              onClick={() => setIsModalOpen(true)}
+              className={styles.uploadButton}
+            >
+              <Upload size={16} />
+              <span>Upload Data</span>
+            </button>
           </div>
         </div>
 
-        {/* Tabel Investor */}
         <div className={styles.tableSection}>
           <HomeInvestorTable searchTerm={searchTerm} onDelete={handleDelete} />
         </div>
       </section>
 
-      {/* Upload Modal */}
       {isModalOpen && (
         <UploadModal
           onClose={() => setIsModalOpen(false)}

@@ -49,7 +49,6 @@ export default function ChartContainer({ ticker }: { ticker: string }) {
         if (!res.ok) throw new Error("Gagal mengambil data grafik saham.");
         const result = await res.json();
 
-        // Format data untuk Recharts
         const formatted = result.data.map((item: any) => ({
           date: new Date(item.date).toLocaleDateString("id-ID", {
             day: "2-digit",

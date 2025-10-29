@@ -3,16 +3,15 @@
 import { useEffect, useState, useCallback } from 'react';
 import TableStyles from './TableStyles.module.css';
 
-interface ShareholderData { 
-  investorName: string;
-  norek: string;
-  fromShares: number;
-  toShares: number;
-  difference: number;
-  outstandingPercent: number;
-  freeFloatPercent: number;
-  percentage: number; 
-}
+interface ShareholderData {
+  nama: string;
+  old: string;
+  new: string;
+  diff: number;
+  percent: number;
+  outstanding: string;
+  freefloat: string;
+}   
 
 export default function Shareholders_ActivityTable() {
   const [data, setData] = useState<ShareholderData[]>([]);
@@ -28,6 +27,8 @@ export default function Shareholders_ActivityTable() {
     fromDate: '',
     toDate: ''
   });
+
+  const [hasFetched, setHasFetched] = useState(false);
 
   const fetchData = useCallback(async () => {
     setIsLoading(true);
@@ -53,6 +54,7 @@ export default function Shareholders_ActivityTable() {
       const apiTotalPages = result.pagination?.totalPagesShareholders || 1;
       setTotalPages(apiTotalPages);
     } catch (err: any) {
+      console.error('Fetch error:', err);
       setError(err.message);
     } finally {
       setIsLoading(false);
@@ -60,8 +62,11 @@ export default function Shareholders_ActivityTable() {
   }, [page, queryParams]);
 
   useEffect(() => {
-    fetchData();
-  }, [fetchData]);
+    if (!hasFetched) {
+      fetchData();
+      setHasFetched(true);
+    }
+  }, [fetchData, hasFetched]);
 
   const handleSearch = () => {
     setPage(1);
@@ -124,20 +129,19 @@ export default function Shareholders_ActivityTable() {
               <tr key={index}>
                 <td>
                   <div className={TableStyles.nameGroup}>
-                    <span className={TableStyles.mainName}>{item.investorName}</span>
-                    <span className={TableStyles.subText}>{item.norek}</span>
+                    <span className={TableStyles.mainName}>{item.nama}</span>
                   </div>
                 </td>
-                <td className={TableStyles.rightAlign}>{item.fromShares.toLocaleString('id-ID')}</td>
-                <td className={TableStyles.rightAlign}>{item.toShares.toLocaleString('id-ID')}</td>
+                <td className={TableStyles.rightAlign}>{item.old}</td>
+                <td className={TableStyles.rightAlign}>{item.new}</td>
                 <td className={TableStyles.rightAlign}>
-                  <div className={`${TableStyles.changeCell} ${getChangeStyle(item.difference)}`}>
-                    <span>{item.percentage > 0 ? '+' : ''}{item.percentage.toFixed(2)}%</span>
-                    <span>{item.difference.toLocaleString('id-ID')}</span>
+                  <div className={`${TableStyles.changeCell} ${getChangeStyle(item.diff || 0)}`}>
+                    <span>{(item.percent || 0) > 0 ? '+' : ''}{(item.percent || 0).toFixed(2)}%</span>
+                    <span>{(item.diff || 0).toLocaleString('id-ID')}</span>
                   </div>
                 </td>
-                <td className={TableStyles.rightAlign}>{item.outstandingPercent.toFixed(2)}%</td>
-                <td className={TableStyles.rightAlign}>{item.freeFloatPercent.toFixed(2)}%</td>
+                <td className={TableStyles.rightAlign}>{item.outstanding}</td>
+                <td className={TableStyles.rightAlign}>{item.freefloat}</td>
               </tr>
             ))
           )}

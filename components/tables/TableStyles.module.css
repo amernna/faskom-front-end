@@ -66,6 +66,10 @@
   cursor: not-allowed;
 }
 
+.searchInputContainer{
+    gap:40px;
+}
+
 .searchButton,
 .uploadButton {
   padding: 10px 16px;
@@ -184,19 +188,7 @@
 }
 
 
-.deleteButton {
-  background-color: #e74c3c;
-  color: white;
-  border: none;
-  padding: 0.3rem 0.6rem;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background 0.2s;
-}
 
-.deleteButton:hover {
-  background-color: #c0392b;
-}
 
 
 @media (max-width: 640px) {
@@ -212,6 +204,14 @@
     gap: 8px;
   }
 }
+.tableActions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
 .deleteByDateContainer {
   display: flex;
   align-items: center;

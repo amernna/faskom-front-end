@@ -16,7 +16,7 @@ export default function HomePage() {
       <section className={styles.tableGrid}>
         <div className={styles.card}>
           <Transactions_BuyerTable />
-        </div>
+        </div>  
 
         <div className={styles.card}>
           <Transactions_SellerTable />

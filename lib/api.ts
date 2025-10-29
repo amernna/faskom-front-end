@@ -1,4 +1,4 @@
-// lib/api.ts
+
 import { getToken } from "@/utils/auth";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
@@ -22,7 +22,6 @@ export type Performance = {
 async function apiFetch<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const token = getToken();
 
-  // pastikan headers pakai object biasa
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     ...(options.headers as Record<string, string>), 
